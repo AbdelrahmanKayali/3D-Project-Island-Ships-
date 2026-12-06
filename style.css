@@ -1,5 +1,5 @@
 /* Full-screen canvas with a small info box */
-html, body { margin: 0; overflow: hidden; background: #87CEEB; }
+html, body { margin: 0; overflow: hidden; background: #07152B; }
 canvas { display: block; }
 #info {
   position: absolute; top: 10px; left: 10px;

@@ -9,7 +9,7 @@ import { createShip } from './ship.js';
 
 // ---------- Scene, camera, renderer ----------
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87CEEB); // sky blue
+scene.background = new THREE.Color(0x07152B); // deep night sky
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
 camera.position.set(0, 14, 28);
@@ -25,10 +25,11 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.maxPolarAngle = Math.PI / 2.1; // keep the camera above the water
 controls.update();
 
-// ---------- Lights ----------
-scene.add(new THREE.AmbientLight(0xFFFFFF, 0.5)); // soft light everywhere
+// ---------- Day/night lighting ----------
+const ambientLight = new THREE.AmbientLight(0x30466F, 0.65);
+scene.add(ambientLight);
 
-const sunLight = new THREE.DirectionalLight(0xFFF2CC, 1.2);
+const sunLight = new THREE.DirectionalLight(0x8AAEFF, 0.9);
 sunLight.position.set(25, 35, 15);
 sunLight.castShadow = true;                         // step 2: light casts shadows
 sunLight.shadow.mapSize.set(2048, 2048);
@@ -39,13 +40,23 @@ sunLight.shadow.camera.bottom = -30;
 sunLight.shadow.camera.far = 100;
 scene.add(sunLight);
 
-// Visible sun (MeshBasicMaterial = unlit, always bright)
+// Visible moon (MeshBasicMaterial = unlit, always bright)
 const sun = new THREE.Mesh(
   new THREE.SphereGeometry(2, 16, 16),
-  new THREE.MeshBasicMaterial({ color: 0xFFE066 })
+  new THREE.MeshBasicMaterial({ color: 0xC6DCFF })
 );
 sun.position.copy(sunLight.position).multiplyScalar(2);
 scene.add(sun);
+
+let isNight = true;
+window.addEventListener('keydown', event => {
+  if (event.key.toLowerCase() !== 't' || event.repeat) return;
+
+  isNight = !isNight;
+  scene.background.setHex(isNight ? 0x07152B : 0x87CEEB);
+  sunLight.color.setHex(isNight ? 0x8AAEFF : 0xFFF2CC);
+  sunLight.intensity = isNight ? 0.9 : 1.2;
+});
 
 // ---------- Water ----------
 const water = createWater();
