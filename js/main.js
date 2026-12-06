@@ -3,7 +3,7 @@
 // ============================================================
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { createWater, animateWater } from './water.js';
+import { createWater, animateWater, getWaterHeight } from './water.js';
 import { createIsland } from './island.js';
 import { createShip } from './ship.js';
 
@@ -124,11 +124,13 @@ function animate() {
 
   animateWater(water, t);
 
-  // Ships sail in circles around the island and bob on the waves
+  // Ships follow the animated water surface as they sail around the island.
   ships.forEach(ship => {
     const cfg = ship.userData.cfg;
     const a = cfg.angle + t * cfg.speed;
-    ship.position.set(Math.cos(a) * cfg.radius, 0.1 + Math.sin(t * 2 + cfg.radius) * 0.1, Math.sin(a) * cfg.radius);
+    const x = Math.cos(a) * cfg.radius;
+    const z = Math.sin(a) * cfg.radius;
+    ship.position.set(x, getWaterHeight(x, z, t) + 0.02, z);
     ship.rotation.y = -a - Math.PI / 2; // face the direction of travel
     ship.rotation.z = Math.sin(t * 1.5 + cfg.radius) * 0.04; // gentle rolling
   });

@@ -6,14 +6,28 @@ export function createWater() {
   const material = new THREE.MeshPhongMaterial({
     color: 0x1E90FF,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.75,
     flatShading: true,      // low-poly look
-    shininess: 80,
+    specular: 0xA6E7FF,
+    shininess: 60,
   });
   const water = new THREE.Mesh(geometry, material);
   water.rotation.x = -Math.PI / 2; // lay the plane flat
   water.receiveShadow = true;      // ships and island cast shadows onto it
   return water;
+}
+
+function getWaveHeight(x, y, time) {
+  return (
+    Math.sin(x * 0.22 + y * 0.11 + time * 0.9) * 0.32 +
+    Math.cos(x * 0.12 - y * 0.2 + time * 0.7) * 0.3 +
+    Math.sin((x + y) * 0.42 - time * 1.3) * 0.075
+  );
+}
+
+// World z maps to negative local y because the water plane is rotated.
+export function getWaterHeight(x, z, time) {
+  return getWaveHeight(x, -z, time);
 }
 
 // Called every frame: moves each vertex up/down with sine waves.
@@ -22,8 +36,7 @@ export function animateWater(water, time) {
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    // z is "up" in the plane's local space
-    pos.setZ(i, Math.sin(x * 0.3 + time) * 0.15 + Math.cos(y * 0.4 + time * 0.8) * 0.15);
+    pos.setZ(i, getWaveHeight(x, y, time));
   }
   pos.needsUpdate = true;
   water.geometry.computeVertexNormals();
