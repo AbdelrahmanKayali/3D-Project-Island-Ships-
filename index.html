@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive 3D Island and Ship Environment</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Import map: tells the browser where to load Three.js from (pinned version) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="info">
+    <b>Island &amp; Ships</b><br />
+    Drag: rotate &nbsp;|&nbsp; Right-drag: pan &nbsp;|&nbsp; Scroll: zoom<br />
+    Click a ship: change its sail colour<br />
+    Click the treasure chest: open / close it
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
