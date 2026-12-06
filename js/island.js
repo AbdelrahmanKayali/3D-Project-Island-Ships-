@@ -56,6 +56,23 @@ export function createIsland() {
   group.add(createPalm(1.2, -1.5, 1.35));
   group.add(createPalm(0.8, 2, 1.35));
 
+  // A short stepping-stone path leads toward the treasure chest.
+  const pathStone = new THREE.Mesh(
+    new THREE.SphereGeometry(0.3, 8, 6),
+    new THREE.MeshLambertMaterial({ color: 0xC2A77D })
+  );
+  pathStone.scale.set(1.2, 0.18, 0.8);
+  for (let i = 0; i < 4; i++) {
+    const stone = pathStone.clone();
+    stone.position.set(
+      -0.3 + (Math.random() - 0.5) * 0.7,
+      1.39,
+      2.8 - i * 0.8 + (Math.random() - 0.5) * 0.3
+    );
+    stone.rotation.y = Math.random() * Math.PI;
+    group.add(stone);
+  }
+
   // Rock (SphereGeometry squashed)
   const rock = new THREE.Mesh(
     new THREE.SphereGeometry(0.8, 12, 12),
