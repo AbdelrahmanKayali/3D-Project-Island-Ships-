@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Interactive 3D Island and Ship Environment</title>
+  <title>Pirate Island Adventure - CSCI452 Phase 2</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Import map: tells the browser where to load Three.js from (pinned version) -->
+  <!-- Import map: where the browser loads Three.js from (pinned version) -->
   <script type="importmap">
     {
       "imports": {
@@ -16,12 +16,27 @@
   </script>
 </head>
 <body>
-  <div id="info">
-    <b>Island &amp; Ships</b><br />
-    Drag: rotate &nbsp;|&nbsp; Right-drag: pan &nbsp;|&nbsp; Scroll: zoom<br />
-    Click a ship: change its sail colour<br />
-    Click the treasure chest: open / close it
+  <!-- HUD (heads-up display) -->
+  <div id="objective"></div>
+  <div id="stats"></div>
+  <div id="hpwrap">Ship hull<div id="hpbar"><div id="hpfill"></div></div></div>
+  <div id="mode"></div>
+  <div id="clock"></div>
+  <div id="msg"></div>
+  <div id="crosshair"></div>
+  <div id="prompt"></div>
+  <div id="hitflash"></div>
+  <div id="hint">WASD move/sail &middot; Shift sprint &middot; Mouse look &middot; E interact &middot; Space / Click fire &middot; C free camera &middot; T skip time &middot; Esc pause</div>
+
+  <!-- Start / pause / win / lose screen -->
+  <div id="overlay">
+    <div class="box">
+      <h1 id="ovTitle"></h1>
+      <div id="ovBody"></div>
+      <button id="ovBtn"></button>
+    </div>
   </div>
+
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

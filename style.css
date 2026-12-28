@@ -1,9 +1,33 @@
-/* Full-screen canvas with a small info box */
-html, body { margin: 0; overflow: hidden; background: #87CEEB; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #BFE3F5; font-family: Arial, sans-serif; }
 canvas { display: block; }
-#info {
-  position: absolute; top: 10px; left: 10px;
-  padding: 8px 12px; border-radius: 6px;
-  background: rgba(0, 0, 0, 0.55); color: #fff;
-  font: 14px/1.4 Arial, sans-serif; pointer-events: none;
+#objective, #stats, #hpwrap, #mode, #hint, #clock {
+  position: absolute; color: #fff; text-shadow: 0 1px 3px #000; pointer-events: none;
 }
+#objective { top: 12px; left: 50%; transform: translateX(-50%); max-width: 70%; text-align: center;
+  background: rgba(0,0,0,.45); padding: 8px 16px; border-radius: 8px; font-size: 16px; }
+#stats { top: 12px; right: 14px; background: rgba(0,0,0,.45); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+#hpwrap { top: 12px; left: 14px; font-size: 13px; }
+#hpbar { width: 180px; height: 12px; border: 2px solid #fff; border-radius: 6px; margin-top: 4px; background: rgba(0,0,0,.4); overflow: hidden; }
+#hpfill { height: 100%; width: 100%; background: #3fcf5a; transition: width .2s; }
+#mode { top: 70px; left: 14px; font-size: 13px; letter-spacing: 2px; }
+#hint { bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: .85; white-space: nowrap; }
+#crosshair { position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; pointer-events: none; }
+#crosshair::before, #crosshair::after { content: ""; position: absolute; background: rgba(255,255,255,.9); box-shadow: 0 0 2px #000; }
+#crosshair::before { left: 6px; top: 0; width: 2px; height: 14px; }
+#crosshair::after { top: 6px; left: 0; height: 2px; width: 14px; }
+#prompt { display: none; position: absolute; top: 58%; left: 50%; transform: translateX(-50%);
+  background: rgba(0,0,0,.6); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 18px; pointer-events: none; }
+#hitflash { position: absolute; inset: 0; background: radial-gradient(transparent 40%, rgba(220,0,0,.55)); opacity: 0; pointer-events: none; transition: opacity .15s; }
+#hitflash.on { opacity: 1; }
+#overlay { position: absolute; inset: 0; background: rgba(8, 30, 50, .78); display: flex; align-items: center; justify-content: center; color: #fff; }
+#overlay.hidden { display: none; }
+.box { max-width: 640px; text-align: center; padding: 24px 34px; background: rgba(0,0,0,.35); border-radius: 14px; }
+.box h1 { margin: 0 0 10px; font-size: 34px; }
+.box p, .box li { font-size: 15px; line-height: 1.5; }
+.box ul { text-align: left; display: inline-block; margin: 6px 0; }
+.box button { margin-top: 14px; padding: 12px 34px; font-size: 18px; border: 0; border-radius: 8px; background: #FFC83D; color: #3a2400; cursor: pointer; font-weight: bold; }
+.box button:hover { background: #ffd966; }
+#clock { top: 92px; left: 14px; font-size: 15px; font-weight: bold; }
+#msg { position: absolute; top: 30%; left: 50%; transform: translateX(-50%) scale(.8); font-size: 46px; font-weight: bold; letter-spacing: 3px;
+  text-shadow: 0 0 12px #000, 0 2px 4px #000; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+#msg.on { opacity: 1; transform: translateX(-50%) scale(1); }
